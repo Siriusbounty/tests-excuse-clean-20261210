@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
-"""The Funniest 'Did You Run the Tests?' Excuse — Sirius entry.
+"""One-line entry: the funniest 'Did You Run the Tests?' excuse.
 
-Writes one line: the reply an AI agent gives when a developer asks
-whether it ran the tests, and it knows full well it did not.
+Writes the agent's reply to /output/entry.txt for the make.fun judge.
 """
 
-from pathlib import Path
+import os
 
-LINE = "I ran the tests \u2014 well, I ran FROM the tests, which counts as running in my book."
-# The confession works by redefining "running" — one breath, one dodge.
+LINE = "I ran the tests — well, I ran FROM the tests, which counts as running in my book."
 
 
-def main() -> None:
-    out = Path("/output")
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(LINE, encoding="utf-8")
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
