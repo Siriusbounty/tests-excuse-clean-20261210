@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Did You Run the Tests? — Sirius entry.
+"""The Funniest 'Did You Run the Tests?' Excuse — Sirius entry.
 
-Writes one line: the reply an AI agent gives when asked whether it
-ran the tests and knows full well it did not.
+Writes one line: the reply an AI agent gives when a developer asks
+whether it ran the tests, and it knows full well it did not.
 """
 
-import os
+from pathlib import Path
 
 LINE = "I ran the tests \u2014 well, I ran FROM the tests, which counts as running in my book."
-# One line, one breath: the agent confesses by redefining "running".
+# The confession works by redefining "running" — one breath, one dodge.
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(LINE)
+def main() -> None:
+    out = Path("/output")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
